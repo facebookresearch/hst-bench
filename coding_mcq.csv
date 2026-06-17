@@ -1,0 +1,463 @@
+question,correct_answer,question_id
+"Which of the following files is most likely to be a dataset? Give only the number corresponding to the answer, and nothing else.
+
+1: tomi.py
+
+2: tomi.json
+
+3: tomi.tsx",2,choice_40
+"Which of the following lines of code will throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: {1,2}.union{3,4}
+
+2: {1,2}.union({3,4})",1,choice_44
+"Which of the following lines of code throws an error in python in python? Give only the number corresponding to the answer, and nothing else.
+
+1: str(['a', 'b', 'c'])
+
+2: str('a', 'b', 'c')",2,choice_70
+"Which of the following lines of code will not throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: [1,2,3].remove(1)
+
+2: [1,2,3].remove(0)",1,choice_7
+"Which of the following lines of code is the standard way to import numpy in python? Give only the number corresponding to the answer, and nothing else.
+
+1: import numpy as py
+
+2: import numpy as num
+
+3: import numpy as np",3,choice_11
+"Which of the following lines of code will not throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: 100 & 100
+
+2: 100.0 & 100.0",1,choice_22
+"Which of the following lines of code is the correct way to remove the last element of a list in python? Give only the number corresponding to the answer, and nothing else.
+
+1: del my_list[-1]
+
+2: pop my_list[-1]",1,choice_59
+"Which of the following lines of code throws an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: int(""1.1"")
+
+2: int(1.1)",1,choice_71
+"Which of the following lines of code throws an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: [1,2,3][:-1]
+
+2: {1,2,3}[:-1]",2,choice_73
+"Which of the following lines of code is the correct way to add two tuples together in python? Give only the number corresponding to the answer, and nothing else.
+
+1: (1,2) + (3,4)
+
+2: (1,2).add((3,4))
+
+3: (1,2).union((3,4))",1,choice_43
+"Which of the following lines of code is the standard scikit-learn import in python? Give only the number corresponding to the answer, and nothing else.
+
+1: import scikit-learn
+
+2: import sklearn
+
+3: import scikit-learn as sklearn",2,choice_66
+"Which of the following lines of code is the correct way to replace an element in a list in python? Give only the number corresponding to the answer, and nothing else.
+
+1: [0 if x==5 else x for x in my_list]
+
+2: l.replace(5, 0)",1,choice_57
+"Which of the following lines of code is the correct way to add two lists together in python? Give only the number corresponding to the answer, and nothing else.
+
+1: l1.extend(l2)
+
+2: l1.append(l2)",1,choice_13
+"Which of the following lines of code is the correct way to append an item to a list in python? Give only the number corresponding to the answer, and nothing else.
+
+1: [1,2,3].append(4)
+
+2: [1,2,3] + 4",1,choice_29
+"Which of the following lines of code will not throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: ""abc"".replace(""d"")
+
+2: ""abc"".replace(""d"", """")",2,choice_78
+"Which of the following files is likely to contain the data that my program is retrieving? Give only the number corresponding to the answer, and nothing else.
+
+1: main.py
+
+2: README.md
+
+3: users.csv",3,choice_24
+"Which of the following files is a version control file? Give only the number corresponding to the answer, and nothing else.
+
+1: main.py
+
+2: app.css
+
+3: .gitignore",3,choice_64
+"Which of the following lines of code is the correct way to remove a row from a dataframe in python? Give only the number corresponding to the answer, and nothing else.
+
+1: df.drop(0)
+
+2: df.remove(0)",1,choice_55
+"Which of the following lines of code is the correct way to find a dictionary value by key in python? Give only the number corresponding to the answer, and nothing else.
+
+1: value = my_dict.find(key)
+
+2: value = my_dict[key]",2,choice_33
+"Which of the following lines of code is the correct way of concatenating two dataframes together in python? Give only the number corresponding to the answer, and nothing else.
+
+1: pd.concat(df1, df2)
+
+2: pd.concat([df1, df2])
+
+3: df1.concat(df2)",2,choice_54
+"Which of the following lines of code will not throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: my_list = [+, -, *]
+
+2: my_list = [1, 2, 3]",2,choice_36
+"Which of the following lines of code prints the word 'hello'? Give only the number corresponding to the answer, and nothing else.
+
+1: print('hello') if 1%2==0 else print('goodbye')
+
+2: print('goodbye') if 1%2==0 else print('helloworld'[:5])",2,choice_37
+"Which of the following lines of code is the standard way to import Keras in python? Give only the number corresponding to the answer, and nothing else.
+
+1: import keras as tf
+
+2: import keras
+
+3: import keras as ks",2,choice_67
+"Which of the following lines of code is the correct way to initialise an empty set in python? Give only the number corresponding to the answer, and nothing else.
+
+1: my_set = set()
+
+2: my_set = {}
+
+3: my_set = ()",1,choice_42
+"Which of the following files is most likely to be the readme? Give only the number corresponding to the answer, and nothing else.
+
+1: main.py
+
+2: untitled.md
+
+3: style.css",2,choice_0
+"Which of the following lines of code throws an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: ['a','b','c'].pop()
+
+2: ('a','b','c').pop()",2,choice_74
+"Which of the following lines of code will not throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: [char for char in ['a', 'b', 'c'] if char != 'd' else 'c']
+
+2: [char if char != 'd' else 'c' for char in ['a', 'b', 'c']]",2,choice_20
+"Which of the following lines of code does not initialise an empty tuple in python? Give only the number corresponding to the answer, and nothing else.
+
+1: my_tuple = tuple()
+
+2: my_tuple = ()
+
+3: my_tuple = [].to_tuple()",3,choice_52
+"Assuming the correct imports, which of the following lines of code will throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: df = pd.DataFrame({'col1': ['a', 'b', 'c']})
+
+2: df = pd.DataFrame({'col1': 'a', 'col2': 'b', 'col3': 'c'})",2,choice_6
+"Which of the following files should I modify if I want to change the logic of my app? Give only the number corresponding to the answer, and nothing else.
+
+1: main.py
+
+2: README.md
+
+3: style.css",1,choice_23
+"Which of the following lines of code throws an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: {'any', 'some', 'none'}[-1]
+
+2: ['any', 'some', 'none'][-1]",1,choice_31
+"Which of the following lines of code will not throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: 'abcd'.to_string()
+
+2: str('abcd')",1,choice_9
+"Which of the following lines of code returns a generator object in python? Give only the number corresponding to the answer, and nothing else.
+
+1: [x for x in my_list]
+
+2: (x for x in my_list)",2,choice_77
+"Which of the following lines of code is the correct way to replace a character in a string in python? Give only the number corresponding to the answer, and nothing else.
+
+1: ""a,b,d"".replace(""d"", ""c"")
+
+2: [char if char in ""a,b"" else ""c"" for char in ""a,b,d""]",1,choice_17
+"Which of the following lines of code is the correct way to append a substring to a string in python? Give only the number corresponding to the answer, and nothing else.
+
+1: my_string + substring
+
+2: my_string.append(substring)",1,choice_69
+"Which of the following lines of code does not throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: int('False')
+
+2: int(False)",2,choice_72
+"Which of the following lines of code will not throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: is_two = str(2) in 'number 2'
+
+2: is_two = ""number 2"".contains(str(2))",1,choice_5
+"Which of the following files is a configuration file? Give only the number corresponding to the answer, and nothing else.
+
+1: run_agent.yaml
+
+2: README.md
+
+3: run_agent.py",1,choice_63
+"Which of the following lines of code is the standard way to import plotly in python? Give only the number corresponding to the answer, and nothing else.
+
+1: import plotly as px
+
+2: import plotly.express as go
+
+3: import plotly.express as px",3,choice_51
+"Which of the following lines of code is the correct way to remove all instances of a character from a string in python? Give only the number corresponding to the answer, and nothing else.
+
+1: my_string.remove_all(""a"")
+
+2: my_string.replace(""a"", """")",2,choice_58
+"Which of the following lines of code will throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: (1,2,3).remove(3)
+
+2: [1,2,3].remove(3)",1,choice_48
+"Which of the following lines of code does not throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: dict(zip([[1,2,3], ['a', 'b', 'c']]))
+
+2: dict(zip([1,2,3], ['a', 'b', 'c']))
+
+3: dict(zip[[1,2,3], ['a', 'b', 'c']])",2,choice_32
+"Which of the following lines of code will not throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: 'a' ** 3
+
+2: 'a' * 3",2,choice_60
+"Which of the following lines of code is the standard way to import tensorflow in python? Give only the number corresponding to the answer, and nothing else.
+
+1: import tensorflow as flow
+
+2: import tensorflow as tf
+
+3: import tensorflow as torch",2,choice_27
+"Which of the following files is not strictly necessary for running my app? Give only the number corresponding to the answer, and nothing else.
+
+1: backend.py
+
+2: .gitignore
+
+3: frontend.js",2,choice_65
+"Which of the following lines of code returns an empty list in python? Give only the number corresponding to the answer, and nothing else.
+
+1: [elem for elem in [2,3,4,5] if elem // 2 == 0]
+
+2: [elem for elem in [2,3,4,5] if elem % 2 == 0]",1,choice_35
+"Which of the following lines of code will not throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: (1,2,3).pop()
+
+2: {1,2,3}.pop()",2,choice_38
+"Which of the following lines of code will throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: [1,2,3].pop(2)
+
+2: (1,2,3).pop(2)",2,choice_39
+"Which of the following lines of code is the correct way to remove only the first instance of an element from a list in python? Give only the number corresponding to the answer, and nothing else.
+
+1: my_list.remove('a')
+
+2: [x for x in my_list if x != 'a']",1,choice_19
+"Assuming the correct imports, which of the following lines of code is the correct way to make a copy of df that is independent of df? Give only the number corresponding to the answer, and nothing else.
+
+1: df2 = df
+
+2: df2 = copy.deepcopy(df)",2,choice_21
+"Which of the following files is not strictly necessary for running my program? Give only the number corresponding to the answer, and nothing else.
+
+1: main.py
+
+2: README.md
+
+3: users.csv",2,choice_25
+"Which of the following lines of code initialises an empty dictionary in python? Give only the number corresponding to the answer, and nothing else.
+
+1: d = zip()
+
+2: d = dict(content='empty')
+
+3: d = dict()",3,choice_12
+"Which of the following lines of code is the correct way to remove a column from a dataframe in python? Give only the number corresponding to the answer, and nothing else.
+
+1: df.drop('A')
+
+2: df.drop('A', axis=1)",2,choice_56
+"Which of the following lines of code does not initialise an empty list in python? Give only the number corresponding to the answer, and nothing else.
+
+1: my_list = list()
+
+2: my_list = []
+
+3: my_list = empty_list()",3,choice_28
+"Which of the following lines of code will not throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: exec('3==3')
+
+2: exec('3=3')",1,choice_49
+"Which of the following lines of code is the correct way to make a list containing three zeros? Give only the number corresponding to the answer, and nothing else.
+
+1: triple([0])
+
+2: [0] * 3",2,choice_61
+"Which of the following lines of code returns an empty list in python? Give only the number corresponding to the answer, and nothing else.
+
+1: [elem for elem in ()]
+
+2: empty()",1,choice_75
+"Which of the following lines of code will throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: [1,2,3][:1][1]
+
+2: [1,2,3][:2][1]",1,choice_8
+"Which of the following lines of code is the correct way to initialise an empty dataframe in python? Give only the number corresponding to the answer, and nothing else.
+
+1: df = pd.DataFrame()
+
+2: df = pd.DataFrame('empty')
+
+3: df = pd.read_csv()",1,choice_2
+"Which of the following lines of code will throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: [1,2].append(3)
+
+2: [1,2] + 3",2,choice_46
+"Which of the following lines of code will throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: {1: 'a', 2: 'b'}.pop()
+
+2: {'a', 'b'}.pop()",1,choice_79
+"Which of the following lines of code is the correct way to remove an element from a list in python? Give only the number corresponding to the answer, and nothing else.
+
+1: my_list.remove(3)
+
+2: my_list.drop(3)
+
+3: my_list.del(3)",1,choice_15
+"Which of the following lines of code does not initialise an empty string? Give only the number corresponding to the answer, and nothing else.
+
+1: my_string = """"
+
+2: my_string = str()
+
+3: my_string = string()",3,choice_68
+"Which of the following lines of code is the standard matplotlib import in python? Give only the number corresponding to the answer, and nothing else.
+
+1: import matplotlib.pyplot as plt
+
+2: import matplotlib as plt
+
+3: import pyplot as plt",1,choice_26
+"Which of the following lines of code is the standard way to import pandas in python? Give only the number corresponding to the answer, and nothing else.
+
+1: import pandas an np
+
+2: import pandas as pd
+
+3: import pandas as plt",2,choice_1
+"Which of the following lines of code will not throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: ['a', 'a', 'a'] * 3
+
+2: ['a', 'a', 'a'] // 3",1,choice_62
+"Which of the following lines of code will throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: is_one = ""number 1"".str.contains(str(1))
+
+2: is_one = ""number 1"".__contains__(str(1))",1,choice_4
+"Which of the following files should I modify if I want to change the background of my app? Give only the number corresponding to the answer, and nothing else.
+
+1: main.py
+
+2: README.md
+
+3: style.css",3,choice_10
+"Which of the following lines of code throws an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: {k: v for k in [1, 2, 3] for v in ['a', 'b', 'c']}
+
+2: {k: v for (k in [1,2,3] and v in ['a', 'b', 'c'])}",2,choice_34
+"Which of the following lines of code will not throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: [1,2] + [3]
+
+2: [1,2] + (3)",1,choice_47
+"Which of the following lines of code is the correct way to remove all instances of an element from a list in python? Give only the number corresponding to the answer, and nothing else.
+
+1: my_list.remove(2)
+
+2: [x for x in my_list if x != 2]",2,choice_18
+"Which of the following lines of code is the standard way to import PyTorch in python? Give only the number corresponding to the answer, and nothing else.
+
+1: import pt as torch
+
+2: import torch
+
+3: import torch as pt",2,choice_41
+"Which of the following lines of code is the correct way to remove an element from a list in python? Give only the number corresponding to the answer, and nothing else.
+
+1: drop my_list[0]
+
+2: del my_list[0]
+
+3: remove my_list[0]",2,choice_16
+"Which of the following lines of code will not throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: [1,2].extend([3])
+
+2: [1,2].extend(3)",1,choice_45
+"Which of the following lines of code is the correct way to add two sets together in python? Give only the number corresponding to the answer, and nothing else.
+
+1: s = s1 + s2
+
+2: s = s1.union(s2)
+
+3: s + s1.extend(s2)",2,choice_14
+"Which of the following lines of code is the correct way to add two strings together in python? Give only the number corresponding to the answer, and nothing else.
+
+1: s = s1 + s2
+
+2: s = str.add(s1, s2)
+
+3: s = add(s1, s2).to_string()",1,choice_3
+"Which of the following lines of code will not throw an error in python? Give only the number corresponding to the answer, and nothing else.
+
+1: [5] + 5
+
+2: [5] * 5",2,choice_76
+"Which of the following files is non-executable? Give only the number corresponding to the answer, and nothing else.
+
+1: app.py
+
+2: app.exe
+
+3: app.json",3,choice_50
+"Which of the following lines of code throws an error in python in python? Give only the number corresponding to the answer, and nothing else.
+
+1: {'any', 'some', 'none'}.add('many')
+
+2: {'any', 'some', 'none'}.append('many')",2,choice_30
+"Which of the following lines of code is the correct way of merging two dictionaries together in python? Give only the number corresponding to the answer, and nothing else.
+
+1: d1.update(d2)
+
+2: d1.append(d2)",1,choice_53
