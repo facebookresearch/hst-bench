@@ -1,7 +1,7 @@
 # HST-Bench
 
 HST-Bench is a dataset released as part of the paper
-[Scaling Small Agents Using Strategy Auctions](https://arxiv.org/pdf/2602.02751) under the
+[Scaling Small Agents Through Strategy Auctions](https://arxiv.org/pdf/2602.02751) under the
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) license.
 
 The benchmark covers two task categories:
@@ -11,8 +11,11 @@ The benchmark covers two task categories:
 
 Each task originates from a public host dataset. To respect the licenses of
 those host datasets, the CSVs shipped here contain only task metadata
-(`task_id`, `origin_dataset`, `origin_dataset_id`, `avg_human_completion_time`)
-— **not** the question/answer content. The enrichment scripts below reconstruct
+(`task_id`, `origin_dataset_id`, `origin_dataset`, `avg_human_completion_time`)
+— **not** the question/answer content. `avg_human_completion_time` stores one of
+five non-overlapping human solution time bins in minutes (`0-0.1`, `0.1-0.5`,
+`0.5-2.5`, `2.5-12.5`, `12.5-60`, see Section 3.1 of the paper). The enrichment
+scripts below reconstruct
 the full task content by pulling the original fields from each host dataset and
 adding `question`, `correct_answer` (and, for coding, `tests`) columns.
 
@@ -24,7 +27,7 @@ pip install -r requirements.txt
 
 A few host datasets are gated on HuggingFace (e.g. GAIA, HLE). To enrich those,
 request access on each dataset's page and authenticate with a token via
-`HF_TOKEN` or `huggingface-cli login`. Without a token, gated rows are left
+`HF_TOKEN` or `hf auth login`. Without a token, gated rows are left
 blank and the rest still process.
 
 ## Usage
