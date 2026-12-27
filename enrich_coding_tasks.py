@@ -36,16 +36,17 @@ import argparse
 import csv
 import io
 import json
-import os
 import sys
 from collections import defaultdict
+from pathlib import Path
 
 import pyarrow.parquet as pq
 import requests
-from huggingface_hub import HfApi
+from huggingface_hub import HfApi, get_token
 
 HF = "https://huggingface.co"
 CONVERT_REV = "refs/convert/parquet"  # HF auto-converted parquet branch
+SCRIPT_DIR = Path(__file__).resolve().parent
 
 # Per-host-dataset configuration.
 #   source        : "hf" (HuggingFace parquet) or "local_csv" (file on disk).
@@ -88,13 +89,7 @@ DATASETS = {
 
 
 def hf_token() -> str | None:
-    tok = os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN")
-    if tok:
-        return tok.strip()
-    path = os.path.expanduser("~/.cache/huggingface/token")
-    if os.path.exists(path):
-        return open(path).read().strip()
-    return None
+    return get_token()
 
 
 TOKEN = hf_token()
@@ -164,8 +159,11 @@ def build_hf_lookup(spec: dict) -> dict[str, tuple]:
 def build_local_csv_lookup(spec: dict) -> dict[str, tuple]:
     """id-string -> (question, correct_answer, tests) from a local CSV."""
     id_col, q_col, a_col, t_col = spec["id_col"], spec["q_col"], spec["a_col"], spec.get("t_col")
+    path = Path(spec["path"])
+    if not path.is_absolute():
+        path = SCRIPT_DIR / path
     lut: dict[str, tuple] = {}
-    with open(spec["path"], newline="") as f:
+    with open(path, newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             t = row.get(t_col) if t_col else None
             lut[str(row[id_col])] = (_serialize(row[q_col]), _serialize(row[a_col]), _serialize(t))
@@ -176,10 +174,10 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--input", default="hst_bench_coding.csv")
     ap.add_argument("--output", default="hst_bench_coding_enriched.csv")
-    ap.add_argument("--only", nargs="*", help="restrict to these origin_dataset names")
+    ap.add_argument("--only", nargs="+", help="restrict to these origin_dataset names")
     args = ap.parse_args()
 
-    with open(args.input, newline="") as f:
+    with open(args.input, newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         fieldnames = list(reader.fieldnames)
         rows = list(reader)
@@ -189,6 +187,10 @@ def main() -> int:
         present[r["origin_dataset"]].append(r["origin_dataset_id"])
 
     wanted = set(args.only) if args.only else set(present)
+    if args.only:
+        unknown = sorted(wanted - set(present))
+        if unknown:
+            print(f"!! --only names not found in input: {', '.join(unknown)}", file=sys.stderr)
 
     # Build per-dataset lookups (only for datasets actually present & requested).
     lookups: dict[str, dict] = {}
@@ -217,8 +219,8 @@ def main() -> int:
         ds = r["origin_dataset"]
         stats[ds][1] += 1
         lut = lookups.get(ds)
-        q = a = tests = ""
         if lut is not None:
+            q = a = tests = ""
             spec = DATASETS[ds]
             key = str(r["origin_dataset_id"])
             prefix = spec.get("id_strip_prefix")
@@ -228,11 +230,17 @@ def main() -> int:
             if hit is not None:
                 q, a, tests = hit
                 stats[ds][0] += 1
-        r["question"] = q
-        r["correct_answer"] = a
-        r["tests"] = tests
+            r["question"] = q
+            r["correct_answer"] = a
+            r["tests"] = tests
+        else:
+            r["question"] = r.get("question") or ""
+            r["correct_answer"] = r.get("correct_answer") or ""
+            r["tests"] = r.get("tests") or ""
+            if r["question"] or r["correct_answer"] or r["tests"]:
+                stats[ds][0] += 1
 
-    with open(args.output, "w", newline="") as f:
+    with open(args.output, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fieldnames)
         w.writeheader()
         w.writerows(rows)

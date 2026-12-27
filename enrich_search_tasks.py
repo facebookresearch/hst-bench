@@ -22,7 +22,7 @@ Gated datasets (HLE, GAIA):
   (accepting its terms). Then authenticate with a token from that account, via
   either:
     - the HF_TOKEN environment variable, or
-    - ~/.cache/huggingface/token (created by `huggingface-cli login`).
+    - the HuggingFace token file (created by `hf auth login`).
   Without an authorized token these two datasets are skipped (their rows are
   left blank); the public datasets still process normally.
 
@@ -38,13 +38,12 @@ import argparse
 import csv
 import io
 import json
-import os
 import sys
 from collections import defaultdict
 
 import pyarrow.parquet as pq
 import requests
-from huggingface_hub import HfApi
+from huggingface_hub import HfApi, get_token
 
 HF = "https://huggingface.co"
 CONVERT_REV = "refs/convert/parquet"  # HF auto-converted parquet branch
@@ -101,13 +100,7 @@ DATASETS = {
 
 
 def hf_token() -> str | None:
-    tok = os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN")
-    if tok:
-        return tok.strip()
-    path = os.path.expanduser("~/.cache/huggingface/token")
-    if os.path.exists(path):
-        return open(path).read().strip()
-    return None
+    return get_token()
 
 
 TOKEN = hf_token()
@@ -184,7 +177,7 @@ def build_index_lookup(spec: dict) -> dict[int, tuple]:
     """row-index -> (question, correct_answer), read from the native CSV to
     preserve the exact ordering the *_N ids refer to."""
     repo, q_col, a_col = spec["repo"], spec["q_col"], spec["a_col"]
-    raw = _download(repo, spec["native_csv"], "main").decode("utf-8")
+    raw = _download(repo, spec["native_csv"], "main").decode("utf-8-sig")
     lut: dict[int, tuple] = {}
     for idx, row in enumerate(csv.DictReader(io.StringIO(raw))):
         lut[idx] = (row[q_col], row[a_col])
@@ -195,10 +188,10 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--input", default="hst_bench_deep_search.csv")
     ap.add_argument("--output", default="hst_bench_deep_search_enriched.csv")
-    ap.add_argument("--only", nargs="*", help="restrict to these origin_dataset names")
+    ap.add_argument("--only", nargs="+", help="restrict to these origin_dataset names")
     args = ap.parse_args()
 
-    with open(args.input, newline="") as f:
+    with open(args.input, newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         fieldnames = list(reader.fieldnames)
         rows = list(reader)
@@ -208,6 +201,10 @@ def main() -> int:
         present[r["origin_dataset"]].append(r["origin_dataset_id"])
 
     wanted = set(args.only) if args.only else set(present)
+    if args.only:
+        unknown = sorted(wanted - set(present))
+        if unknown:
+            print(f"!! --only names not found in input: {', '.join(unknown)}", file=sys.stderr)
 
     # Build per-dataset lookups (only for datasets actually present & requested).
     lookups: dict[str, dict] = {}
@@ -239,23 +236,36 @@ def main() -> int:
         ds = r["origin_dataset"]
         stats[ds][1] += 1
         lut = lookups.get(ds)
-        q = a = ""
         if lut is not None:
+            q = a = ""
             spec = DATASETS[ds]
+            hit = None
             if spec["match"] == "index":
-                key = int(r["origin_dataset_id"][len(spec["index_prefix"]):])
+                raw_id = str(r["origin_dataset_id"])
+                prefix = spec["index_prefix"]
+                if raw_id.startswith(prefix):
+                    try:
+                        key = int(raw_id[len(prefix):])
+                    except ValueError:
+                        key = None
+                    if key is not None:
+                        hit = lut.get(key)
             else:
-                key = str(r["origin_dataset_id"])
-            hit = lut.get(key)
+                hit = lut.get(str(r["origin_dataset_id"]))
             if hit is not None:
                 q, a = hit
                 stats[ds][0] += 1
-        # Strip leading/trailing whitespace; keep internal formatting (tables,
-        # math, paragraph breaks) intact.
-        r["question"] = "" if q is None else str(q).strip()
-        r["correct_answer"] = "" if a is None else str(a).strip()
+            # Strip leading/trailing whitespace; keep internal formatting (tables,
+            # math, paragraph breaks) intact.
+            r["question"] = "" if q is None else str(q).strip()
+            r["correct_answer"] = "" if a is None else str(a).strip()
+        else:
+            r["question"] = r.get("question") or ""
+            r["correct_answer"] = r.get("correct_answer") or ""
+            if r["question"] or r["correct_answer"]:
+                stats[ds][0] += 1
 
-    with open(args.output, "w", newline="") as f:
+    with open(args.output, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fieldnames)
         w.writeheader()
         w.writerows(rows)
